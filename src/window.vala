@@ -21,6 +21,8 @@ public sealed class ACC.Window: Adw.ApplicationWindow {
 
     [GtkChild]
     unowned Adw.NavigationView nav_view;
+    [GtkChild]
+    unowned Adw.ToastOverlay toast_overlay;
 
     const ActionEntry[] ACTION_ENTRIES = {
         { "preferences", on_preferences_action },
@@ -48,6 +50,10 @@ public sealed class ACC.Window: Adw.ApplicationWindow {
         settings.bind ("window-width", this, "default-width", SettingsBindFlags.DEFAULT);
         settings.bind ("window-height", this, "default-height", SettingsBindFlags.DEFAULT);
         settings.bind ("window-maximized", this, "maximized", SettingsBindFlags.DEFAULT);
+    }
+
+    public void show_message (string message) {
+        toast_overlay.add_toast (new Adw.Toast (message));
     }
 
     void on_preferences_action () {

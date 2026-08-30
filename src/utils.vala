@@ -33,7 +33,7 @@ namespace ACC {
         return File.new_for_path ("/usr/bin/distrobox").query_exists ();
     }
 
-    internal async ImageInspect inspect_remote_image (
+    internal async ImageInspect? inspect_remote_image (
         string name,
         GLib.Cancellable? cancellable = null
     ) throws GLib.Error {
@@ -46,9 +46,23 @@ namespace ACC {
             SubprocessFlags.STDOUT_PIPE
         );
 
-        string res;
+        string? res;
         yield sp.communicate_utf8_async (null, cancellable, out res, null);
 
+        if (res == null) {
+            return null;
+        }
+
         return yield Serialize.JsonWorker.simple_from_json_async<ImageInspect> (res);
+    }
+
+    void show_toast_message (string message) {
+        var gapp = GLib.Application.get_default ();
+        if (gapp != null) {
+            var app = (ACC.Application) gapp;
+            if (app.active_window != null) {
+                ((ACC.Window) app.active_window).show_message (message); 
+            }
+        }
     }
 }

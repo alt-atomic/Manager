@@ -63,3 +63,26 @@ public errordomain ACC.AError {
         }
     }
 }
+
+namespace ACC {
+
+    Adw.StatusPage build_error_page (string title, Error? e) {
+        return new Adw.StatusPage () {
+            title = title,
+            description = e?.message
+        };
+    }
+
+    void show_error_on_stack (string title, Error? e, Gtk.Stack stack) {
+        const string EPN = "_error-page";
+
+        var sp = build_error_page (title, e);
+
+        var error_page = stack.get_child_by_name (EPN);
+        if (error_page != null) {
+            stack.remove (error_page);
+        }
+        stack.add_named (sp, EPN);
+        stack.visible_child_name = EPN;
+    }
+}

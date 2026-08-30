@@ -9,6 +9,13 @@ template $ACCSystemPageContent: Adw.BreakpointBin {
   Adw.ToolbarView {
     [top]
     Adw.HeaderBar header_bar {
+      [start]
+      Button refresh_button {
+        icon-name: "view-refresh-symbolic";
+        tooltip-text: _("Refresh page");
+        clicked => $refresh();
+      }
+
       [end]
       Case.MenuButton {
         styles [
@@ -36,36 +43,49 @@ template $ACCSystemPageContent: Adw.BreakpointBin {
       }
     }
 
-    content: ScrolledWindow {
-      propagate-natural-height: true;
-      hscrollbar-policy: never;
+    content: Stack stack {
+      transition-type: crossfade;
+      transition-duration: 300;
 
-      Adw.Clamp {
-        maximum-size: 500;
-        margin-start: 12;
-        margin-bottom: 12;
-        margin-end: 12;
-        margin-top: 12;
+      StackPage {
+        name: "loading";
+        child: Adw.Spinner {};
+      }
 
-        Box {
-          orientation: vertical;
+      StackPage {
+        name: "content";
+        child: ScrolledWindow {
+          propagate-natural-height: true;
+          hscrollbar-policy: never;
 
-          ListBox {
-            styles [
-              "boxed-list",
-            ]
+          Adw.Clamp {
+            maximum-size: 500;
+            margin-start: 12;
+            margin-bottom: 12;
+            margin-end: 12;
+            margin-top: 12;
 
-            selection-mode: none;
+            Box {
+              orientation: vertical;
 
-            ListBoxRow image_row {
-              activatable: false;
+              ListBox {
+                styles [
+                  "boxed-list",
+                ]
 
-              Adw.Bin {
-                Label image_name_label {}
+                selection-mode: none;
+
+                ListBoxRow image_row {
+                  activatable: false;
+
+                  Adw.Bin {
+                    Label image_name_label {}
+                  }
+                }
               }
             }
           }
-        }
+        };
       }
     };
   }
