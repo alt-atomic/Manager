@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ContainerInfo : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public bool active { get; set; }
+	public bool active { get; set; }
 }

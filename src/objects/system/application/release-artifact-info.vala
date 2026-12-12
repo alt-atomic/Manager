@@ -19,20 +19,20 @@
 
 public sealed class ACC.Objects.ApplicationReleaseArtifactInfo : Serialize.DataObject {
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string platform { get; set; }
+	public string platform { get; set; }
 
-    public string[] locations { get; set; }
+	public string[] locations { get; set; }
 
-    public Serialize.Array<ApplicationReleaseArtifactChecksumInfo> checksums {
-        get; set; default = new Serialize.Array<ApplicationReleaseArtifactChecksumInfo> ();
-    }
+	public Serialize.Array<ApplicationReleaseArtifactChecksumInfo> checksums {
+		get; set; default = new Serialize.Array<ApplicationReleaseArtifactChecksumInfo> ();
+	}
 
-    public Serialize.Array<ApplicationReleaseArtifactSizeInfo> sizes {
-        get; set; default = new Serialize.Array<ApplicationReleaseArtifactSizeInfo> ();
-    }
+	public Serialize.Array<ApplicationReleaseArtifactSizeInfo> sizes {
+		get; set; default = new Serialize.Array<ApplicationReleaseArtifactSizeInfo> ();
+	}
 
-    public string filename { get; set; }
+	public string filename { get; set; }
 }

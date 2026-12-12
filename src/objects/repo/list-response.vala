@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.RepoListResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<RepoInfo> repositories { get; set; default = new Serialize.Array<RepoInfo> (); }
+	public Serialize.Array<RepoInfo> repositories { get; set; default = new Serialize.Array<RepoInfo> (); }
 
-    public int count { get; set; }
+	public int count { get; set; }
 }

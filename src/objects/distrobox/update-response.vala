@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.Distrobox.UpdateResponse : Serialize.DataObject {
 
-    public ContainerInfo container { get; set; }
+	public ContainerInfo container { get; set; }
 
-    public int count { get; set; }
+	public int count { get; set; }
 }

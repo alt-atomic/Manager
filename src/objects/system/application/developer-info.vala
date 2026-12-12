@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ApplicationDeveloperInfo : Serialize.DataObject {
 
-    public string id { get; set; }
+	public string id { get; set; }
 
-    public Serialize.Dict<string> name { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> name { get; set; default = new Serialize.Dict<string> (); }
 
-    public string url { get; set; }
+	public string url { get; set; }
 }

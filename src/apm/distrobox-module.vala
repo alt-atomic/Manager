@@ -22,398 +22,398 @@ using ACC.Objects;
 [DBus (name = "org.altlinux.distrobox")]
 public interface Distrobox : Object {
 
-    public abstract async string container_add (
-        string image,
-        string name,
-        string additional_packages,
-        string init_hooks,
-        string transaction,
-        bool background,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string container_add (
+		string image,
+		string name,
+		string additional_packages,
+		string init_hooks,
+		string transaction,
+		bool background,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string container_list (
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string container_list (
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string container_remove (
-        string name,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string container_remove (
+		string name,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string get_filter_fields (
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string get_filter_fields (
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async uint8[] get_icon_by_package (
-        string package_name,
-        string container,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async uint8[] get_icon_by_package (
+		string package_name,
+		string container,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string info (
-        string container,
-        string package_name,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string info (
+		string container,
+		string package_name,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string install (
-        string container,
-        string package_name,
-        bool export,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string install (
+		string container,
+		string package_name,
+		bool export,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string list (
-        string container,
-        string sort,
-        string order,
-        int limit,
-        int offset,
-        string filters_j_s_o_n,
-        bool force_update,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string list (
+		string container,
+		string sort,
+		string order,
+		int limit,
+		int offset,
+		string filters_j_s_o_n,
+		bool force_update,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string remove (
-        string container,
-        string package_name,
-        bool only_export,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string remove (
+		string container,
+		string package_name,
+		bool only_export,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string search (
-        string container,
-        string package_name,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string search (
+		string container,
+		string package_name,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 
-    public abstract async string update (
-        string container,
-        string transaction,
-        Cancellable? cancellable
-    ) throws GLib.DBusError, GLib.IOError;
+	public abstract async string update (
+		string container,
+		string transaction,
+		Cancellable? cancellable
+	) throws GLib.DBusError, GLib.IOError;
 }
 
 public sealed class ACC.DistroboxModule : Object {
 
-    static DistroboxModule instance;
+	static DistroboxModule instance;
 
-    DBusConnection con;
-    Distrobox talker;
+	DBusConnection con;
+	Distrobox talker;
 
-    DistroboxModule () {
-        Object ();
-    }
+	DistroboxModule () {
+		Object ();
+	}
 
-    construct {
-        try {
-            con = Bus.get_sync (BusType.SESSION);
+	construct {
+		try {
+			con = Bus.get_sync (BusType.SESSION);
 
-            if (con == null) {
-                error ("Failed to connect to bus");
-            }
+			if (con == null) {
+				error ("Failed to connect to bus");
+			}
 
-            talker = con.get_proxy_sync<Distrobox> (
-                "org.altlinux.APM",
-                "/org/altlinux/APM",
-                DBusProxyFlags.NONE
-            );
+			talker = con.get_proxy_sync<Distrobox> (
+				"org.altlinux.APM",
+				"/org/altlinux/APM",
+				DBusProxyFlags.NONE
+			);
 
-            ((DBusProxy) talker).set_default_timeout (DBUS_TIMEOUT);
+			((DBusProxy) talker).set_default_timeout (DBUS_TIMEOUT);
 
-            if (talker == null) {
-                error ("Failed to connect to bus");
-            }
+			if (talker == null) {
+				error ("Failed to connect to bus");
+			}
 
-        } catch (IOError e) {
-            warning (e.message);
-        }
-    }
+		} catch (IOError e) {
+			warning (e.message);
+		}
+	}
 
-    public static void ensure () {
-        get_inst ();
-    }
+	public static void ensure () {
+		get_inst ();
+	}
 
-    public static DistroboxModule get_inst () {
-        if (instance == null) {
-            instance = new DistroboxModule ();
-        }
+	public static DistroboxModule get_inst () {
+		if (instance == null) {
+			instance = new DistroboxModule ();
+		}
 
-        return instance;
-    }
+		return instance;
+	}
 
-    public async ContainerInfo container_add (
-        string image,
-        string name,
-        string additional_packages,
-        string init_hooks,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.container_add (
-                image,
-                name,
-                additional_packages,
-                init_hooks,
-                transaction,
-                false,
-                cancellable
-            );
+	public async ContainerInfo container_add (
+		string image,
+		string name,
+		string additional_packages,
+		string init_hooks,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.container_add (
+				image,
+				name,
+				additional_packages,
+				init_hooks,
+				transaction,
+				false,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<ContainerInfo> (
-                result,
-                { "data", "containerInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<ContainerInfo> (
+				result,
+				{ "data", "containerInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Serialize.Array<ContainerInfo> container_list (
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.container_list (
-                transaction,
-                cancellable
-            );
+	public async Serialize.Array<ContainerInfo> container_list (
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.container_list (
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_array_from_json<ContainerInfo> (
-                result,
-                { "data", "containers" }
-            );
+			return Serialize.JsonWorker.simple_array_from_json<ContainerInfo> (
+				result,
+				{ "data", "containers" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async ContainerInfo container_remove (
-        string name,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.container_remove (
-                name,
-                transaction,
-                cancellable
-            );
+	public async ContainerInfo container_remove (
+		string name,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.container_remove (
+				name,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<ContainerInfo> (
-                result,
-                { "data", "containerInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<ContainerInfo> (
+				result,
+				{ "data", "containerInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Serialize.Array<FilterFieldsInfo> get_filter_fields (
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.get_filter_fields (
-                transaction,
-                cancellable
-            );
+	public async Serialize.Array<FilterFieldsInfo> get_filter_fields (
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.get_filter_fields (
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_array_from_json<FilterFieldsInfo> (
-                result,
-                { "data" }
-            );
+			return Serialize.JsonWorker.simple_array_from_json<FilterFieldsInfo> (
+				result,
+				{ "data" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Gdk.Texture? get_icon_by_package (
-        string package_name,
-        string container,
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            uint8[] result = yield talker.get_icon_by_package (
-                package_name,
-                container,
-                cancellable
-            );
+	public async Gdk.Texture? get_icon_by_package (
+		string package_name,
+		string container,
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			uint8[] result = yield talker.get_icon_by_package (
+				package_name,
+				container,
+				cancellable
+			);
 
-            return Gdk.Texture.from_bytes (new Bytes (result));
+			return Gdk.Texture.from_bytes (new Bytes (result));
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Objects.Distrobox.PackageInfo info (
-        string container,
-        string package_name,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.info (
-                container,
-                package_name,
-                transaction,
-                cancellable
-            );
+	public async Objects.Distrobox.PackageInfo info (
+		string container,
+		string package_name,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.info (
+				container,
+				package_name,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
-                result,
-                { "data", "packageInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
+				result,
+				{ "data", "packageInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Objects.Distrobox.PackageInfo install (
-        string container,
-        string package_name,
-        bool export,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.install (
-                container,
-                package_name,
-                export,
-                transaction,
-                cancellable
-            );
+	public async Objects.Distrobox.PackageInfo install (
+		string container,
+		string package_name,
+		bool export,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.install (
+				container,
+				package_name,
+				export,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
-                result,
-                { "data", "packageInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
+				result,
+				{ "data", "packageInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Objects.Distrobox.ListResponse list (
-        string container,
-        string sort,
-        string order,
-        int limit,
-        int offset,
-        string filters_j_s_o_n,
-        bool force_update,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.list (
-                container,
-                sort,
-                order,
-                limit,
-                offset,
-                filters_j_s_o_n,
-                force_update,
-                transaction,
-                cancellable
-            );
+	public async Objects.Distrobox.ListResponse list (
+		string container,
+		string sort,
+		string order,
+		int limit,
+		int offset,
+		string filters_j_s_o_n,
+		bool force_update,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.list (
+				container,
+				sort,
+				order,
+				limit,
+				offset,
+				filters_j_s_o_n,
+				force_update,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.ListResponse> (
-                result,
-                { "data", "packageInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.ListResponse> (
+				result,
+				{ "data", "packageInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Objects.Distrobox.PackageInfo remove (
-        string container,
-        string package_name,
-        bool only_export,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.remove (
-                container,
-                package_name,
-                only_export,
-                transaction,
-                cancellable
-            );
+	public async Objects.Distrobox.PackageInfo remove (
+		string container,
+		string package_name,
+		bool only_export,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.remove (
+				container,
+				package_name,
+				only_export,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
-                result,
-                { "data", "packageInfo" }
-            );
+			return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.PackageInfo> (
+				result,
+				{ "data", "packageInfo" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Serialize.Array<Objects.Distrobox.Package> search (
-        string container,
-        string package_name,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.search (
-                container,
-                package_name,
-                transaction,
-                cancellable
-            );
+	public async Serialize.Array<Objects.Distrobox.Package> search (
+		string container,
+		string package_name,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.search (
+				container,
+				package_name,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_array_from_json<Objects.Distrobox.Package> (
-                result,
-                { "data", "packages" }
-            );
+			return Serialize.JsonWorker.simple_array_from_json<Objects.Distrobox.Package> (
+				result,
+				{ "data", "packages" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 
-    public async Objects.Distrobox.UpdateResponse update (
-        string container,
-        string transaction = Uuid.string_random (),
-        Cancellable? cancellable = null
-    ) throws AError {
-        try {
-            string result = yield talker.update (
-                container,
-                transaction,
-                cancellable
-            );
+	public async Objects.Distrobox.UpdateResponse update (
+		string container,
+		string transaction = Uuid.string_random (),
+		Cancellable? cancellable = null
+	) throws AError {
+		try {
+			string result = yield talker.update (
+				container,
+				transaction,
+				cancellable
+			);
 
-            return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.UpdateResponse> (
-                result,
-                { "data" }
-            );
+			return Serialize.JsonWorker.simple_from_json<Objects.Distrobox.UpdateResponse> (
+				result,
+				{ "data" }
+			);
 
-        } catch (Error e) {
-            throw AError.from_error (e);
-        }
-    }
+		} catch (Error e) {
+			throw AError.from_error (e);
+		}
+	}
 }

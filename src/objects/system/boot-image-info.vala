@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.BootImageInfo : Serialize.DataObject {
 
-    public ImageInfo image { get; set; }
+	public ImageInfo image { get; set; }
 
-    public string status { get; set; }
+	public string status { get; set; }
 
-    public Config config { get; set; }
+	public Config config { get; set; }
 }

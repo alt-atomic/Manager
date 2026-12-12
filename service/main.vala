@@ -19,35 +19,35 @@
  */
 
 void on_bus_aquired (DBusConnection conn, string name) {
-    try {
-        var service = new Software.Service ();
-        conn.register_object ("/org/altlinux/Software", service);
+	try {
+		var service = new Software.Service ();
+		conn.register_object ("/org/altlinux/Software", service);
 
-    } catch (IOError e) {
-        ml.quit ();
-        error ("Could not register service: %s\n", e.message);
-    }
+	} catch (IOError e) {
+		ml.quit ();
+		error ("Could not register service: %s\n", e.message);
+	}
 }
 
 MainLoop ml;
 
 int main (string[] args) {
-    ml = new MainLoop ();
+	ml = new MainLoop ();
 
-    Bus.own_name (
-        BusType.SYSTEM, "org.altlinux.Software",
-        BusNameOwnerFlags.NONE,
-        on_bus_aquired,
-        (con, name) => {
-            print ("Name '%s' acquired\n", name);
-        },
-        (con, name) => {
-            print ("Could not acquire name '%s'. Stopping\n", name);
-            ml.quit ();
-        }
-    );
+	Bus.own_name (
+		BusType.SYSTEM, "org.altlinux.Software",
+		BusNameOwnerFlags.NONE,
+		on_bus_aquired,
+		(con, name) => {
+			print ("Name '%s' acquired\n", name);
+		},
+		(con, name) => {
+			print ("Could not acquire name '%s'. Stopping\n", name);
+			ml.quit ();
+		}
+	);
 
-    ml.run ();
+	ml.run ();
 
-    return 0;
+	return 0;
 }

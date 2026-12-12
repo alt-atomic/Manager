@@ -19,12 +19,12 @@
 
 public sealed class ACC.Objects.ConfigModuleMkdir : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string[] targets { get; set; }
+		public string[] targets { get; set; }
 
-        public string perm { get; set; }
-    }
+		public string perm { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

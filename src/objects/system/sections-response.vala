@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.SectionsResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string[] sections { get; set; }
+	public string[] sections { get; set; }
 }

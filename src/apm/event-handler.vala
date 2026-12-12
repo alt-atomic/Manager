@@ -19,90 +19,90 @@
 
 [DBus (name = "org.altlinux.APM")]
 interface Apm : Object {
-    public signal void notification (string data);
+	public signal void notification (string data);
 }
 
 public sealed class ACC.EventHandler : Object {
 
-    static EventHandler instance_session;
-    static EventHandler instance_system;
+	static EventHandler instance_session;
+	static EventHandler instance_system;
 
-    public BusType bus_type { get; construct; }
+	public BusType bus_type { get; construct; }
 
-    public signal void event_recieved (Event event);
+	public signal void event_recieved (Event event);
 
-    DBusConnection con;
-    Apm apm_talker;
+	DBusConnection con;
+	Apm apm_talker;
 
-    EventHandler (BusType bus_type) {
-        Object (bus_type: bus_type);
-    }
+	EventHandler (BusType bus_type) {
+		Object (bus_type: bus_type);
+	}
 
-    construct {
-        Bus.get.begin (bus_type, null, (obj, res) => {
+	construct {
+		Bus.get.begin (bus_type, null, (obj, res) => {
 
-            try {
-                con = Bus.get.end (res);
+			try {
+				con = Bus.get.end (res);
 
-                if (con == null) {
-                    error ("Failed to connect to bus");
-                }
+				if (con == null) {
+					error ("Failed to connect to bus");
+				}
 
-                con.get_proxy.begin<Apm> (
-                    "org.altlinux.APM",
-                    "/org/altlinux/APM",
-                    DBusProxyFlags.NONE,
-                    null,
-                    (obj, res) => {
-                        try {
-                            apm_talker = con.get_proxy.end<Apm> (res);
+				con.get_proxy.begin<Apm> (
+					"org.altlinux.APM",
+					"/org/altlinux/APM",
+					DBusProxyFlags.NONE,
+					null,
+					(obj, res) => {
+						try {
+							apm_talker = con.get_proxy.end<Apm> (res);
 
-                            ((DBusProxy) apm_talker).set_default_timeout (DBUS_TIMEOUT);
+							((DBusProxy) apm_talker).set_default_timeout (DBUS_TIMEOUT);
 
-                            if (apm_talker == null) {
-                                error ("Failed to connect to bus");
-                            }
+							if (apm_talker == null) {
+								error ("Failed to connect to bus");
+							}
 
-                            apm_talker.notification.connect ((data) => {
-                                try {
-                                    event_recieved (Serialize.JsonWorker.simple_from_json<Event> (data));
+							apm_talker.notification.connect ((data) => {
+								try {
+									event_recieved (Serialize.JsonWorker.simple_from_json<Event> (data));
 
-                                } catch (Serialize.Error e) {
-                                    warning (e.message);
-                                }
-                            });
+								} catch (Serialize.Error e) {
+									warning (e.message);
+								}
+							});
 
-                        } catch (IOError e) {
-                            warning (@"$bus_type: $(e.message)");
+						} catch (IOError e) {
+							warning (@"$bus_type: $(e.message)");
 
-                        }
-                    }
-                );
+						}
+					}
+				);
 
-            } catch (IOError e) {
-                warning (@"$bus_type: $(e.message)");
-            }
-        });
-    }
+			} catch (IOError e) {
+				warning (@"$bus_type: $(e.message)");
+			}
+		});
+	}
 
-    public static void ensure () {
-        get_inst_session ();
-        get_inst_system ();
-    }
+	public static void ensure () {
+		get_inst_session ();
+		get_inst_system ();
+	}
 
-    public static EventHandler get_inst_session () {
-        if (instance_session == null) {
-            instance_session = new EventHandler (BusType.SESSION);
-        }
+	public static EventHandler get_inst_session () {
+		if (instance_session == null) {
+			instance_session = new EventHandler (BusType.SESSION);
+		}
 
-        return instance_session;
-    }
+		return instance_session;
+	}
 
-    public static EventHandler get_inst_system () {
-        if (instance_system == null) {
-            instance_system = new EventHandler (BusType.SYSTEM);
-        }
+	public static EventHandler get_inst_system () {
+		if (instance_system == null) {
+			instance_system = new EventHandler (BusType.SYSTEM);
+		}
 
-        return instance_system;
-    }
+		return instance_system;
+	}
 }

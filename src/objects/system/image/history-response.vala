@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ImageHistoryRecord : Serialize.DataObject {
 
-    public string image { get; set; }
+	public string image { get; set; }
 
-    public Config config { get; set; }
+	public Config config { get; set; }
 }

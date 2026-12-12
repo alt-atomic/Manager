@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.ImageStatusImageData : Serialize.DataObject {
 
-    public ImageSpecImageInfo image { get; set; }
+	public ImageSpecImageInfo image { get; set; }
 
-    public string version { get; set; }
+	public string version { get; set; }
 
-    public string timestamp { get; set; }
+	public string timestamp { get; set; }
 
-    public string image_digest { get; set; }
+	public string image_digest { get; set; }
 }

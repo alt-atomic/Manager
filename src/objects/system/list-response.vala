@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.ListResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<PackageInfo> packages {
-        get; set; default = new Serialize.Array<PackageInfo> ();
-    }
+	public Serialize.Array<PackageInfo> packages {
+		get; set; default = new Serialize.Array<PackageInfo> ();
+	}
 
-    public int total_count { get; set; }
+	public int total_count { get; set; }
 }

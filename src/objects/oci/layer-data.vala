@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.LayerData : Serialize.DataObject {
 
-    public string m_i_m_e_type { get; set; }
+	public string m_i_m_e_type { get; set; }
 
-    public string digest { get; set; }
+	public string digest { get; set; }
 
-    public int64 size { get; set; }
+	public int64 size { get; set; }
 
-    public Serialize.Dict<string> annotations { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> annotations { get; set; default = new Serialize.Dict<string> (); }
 }

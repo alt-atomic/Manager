@@ -17,14 +17,14 @@
  */
 
 int main (string[] args) {
-    Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
-    Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
-    Intl.textdomain (Config.GETTEXT_PACKAGE);
+	Intl.bindtextdomain (Config.GETTEXT_PACKAGE, Config.GNOMELOCALEDIR);
+	Intl.bind_textdomain_codeset (Config.GETTEXT_PACKAGE, "UTF-8");
+	Intl.textdomain (Config.GETTEXT_PACKAGE);
 
-    var settings = Serialize.get_settings ();
-    //  settings.names_case = CAMEL;
-    Serialize.set_settings (settings);
+	var settings = Serialize.get_settings ();
+	//  settings.names_case = CAMEL;
+	Serialize.set_settings (settings);
 
-    var app = new ACC.Application ();
-    return app.run (args);
+	var app = new ACC.Application ();
+	return app.run (args);
 }

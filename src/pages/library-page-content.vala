@@ -21,42 +21,42 @@
 [GtkTemplate (ui = "/org/altlinux/Software/ui/library-page-content.ui")]
 public sealed class ACC.LibraryPageContent: Adw.Bin {
 
-    [GtkChild]
-    unowned Gtk.ScrolledWindow scrolled_window;
-    [GtkChild]
-    unowned Gtk.ListBox list_box;
+	[GtkChild]
+	unowned Gtk.ScrolledWindow scrolled_window;
+	[GtkChild]
+	unowned Gtk.ListBox list_box;
 
-    int last_offset = 0;
-    bool working = false;
+	int last_offset = 0;
+	bool working = false;
 
-    construct {
-        load_next.begin ();
-    }
+	construct {
+		load_next.begin ();
+	}
 
-    async void load_next () {
-        if (working) {
-            return;
-        }
-        working = true;
+	async void load_next () {
+		if (working) {
+			return;
+		}
+		working = true;
 
-        try {
-            var list = yield SystemModule.get_inst ().list ("", "asc", 10, last_offset, "", false);
+		try {
+			var list = yield SystemModule.get_inst ().list ("", "asc", 10, last_offset, "", false);
 
-            foreach (var item in list.packages) {
-                list_box.append (new Adw.ActionRow () {
-                    title = item.name,
-                    subtitle = item.description
-                });
-            }
-            last_offset += 10;
-            working = false;
-        } catch (Error e) {
-            warning (e.message);
-        }
-    }
+			foreach (var item in list.packages) {
+				list_box.append (new Adw.ActionRow () {
+					title = item.name,
+					subtitle = item.description
+				});
+			}
+			last_offset += 10;
+			working = false;
+		} catch (Error e) {
+			warning (e.message);
+		}
+	}
 
-    [GtkCallback]
-    void on_button_activated () {
-        load_next.begin ();
-    }
+	[GtkCallback]
+	void on_button_activated () {
+		load_next.begin ();
+	}
 }

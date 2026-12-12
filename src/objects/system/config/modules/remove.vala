@@ -19,12 +19,12 @@
 
 public sealed class ACC.Objects.ConfigModuleRemove : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string[] targets { get; set; }
+		public string[] targets { get; set; }
 
-        public bool inside { get; set; }
-    }
+		public bool inside { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

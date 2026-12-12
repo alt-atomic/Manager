@@ -19,23 +19,23 @@
 
 public class ACC.Objects.KernelInfo : Serialize.DataObject {
 
-    public string package_name { get; set; }
+	public string package_name { get; set; }
 
-    public string flavour { get; set; }
+	public string flavour { get; set; }
 
-    public string version { get; set; }
+	public string version { get; set; }
 
-    public string version_installed { get; set; }
+	public string version_installed { get; set; }
 
-    public string release { get; set; }
+	public string release { get; set; }
 
-    public string build_time { get; set; }
+	public string build_time { get; set; }
 
-    public bool is_installed { get; set; }
+	public bool is_installed { get; set; }
 
-    public bool is_running { get; set; }
+	public bool is_running { get; set; }
 
-    public string full_version { get; set; }
+	public string full_version { get; set; }
 
-    public int64 age_in_days { get; set; }
+	public int64 age_in_days { get; set; }
 }

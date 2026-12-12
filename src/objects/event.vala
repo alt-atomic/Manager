@@ -19,15 +19,15 @@
 
 public sealed class ACC.Event : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public EventState state { get; set; }
+	public EventState state { get; set; }
 
-    public EventType type_ { get; set; }
+	public EventType type_ { get; set; }
 
-    public int progress { get; set; }
+	public int progress { get; set; }
 
-    public string transaction { get; set; }
+	public string transaction { get; set; }
 }

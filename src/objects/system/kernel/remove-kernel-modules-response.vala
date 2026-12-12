@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.RemoveKernelModulesResponse : KernelInfo {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public KernelWithModulesInfo kernel { get; set; }
+	public KernelWithModulesInfo kernel { get; set; }
 
-    public OperationInfo preview { get; set; }
+	public OperationInfo preview { get; set; }
 }

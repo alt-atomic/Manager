@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.UpgradeResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string result { get; set; }
+	public string result { get; set; }
 }

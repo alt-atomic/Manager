@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.RepoSimulateResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<RepoInfo> will_add { get; set; default = new Serialize.Array<RepoInfo> (); }
+	public Serialize.Array<RepoInfo> will_add { get; set; default = new Serialize.Array<RepoInfo> (); }
 
-    public Serialize.Array<RepoInfo> will_remove { get; set; default = new Serialize.Array<RepoInfo> (); }
+	public Serialize.Array<RepoInfo> will_remove { get; set; default = new Serialize.Array<RepoInfo> (); }
 }

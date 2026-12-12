@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.SearchResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<PackageInfo> packages {
-        get; set; default = new Serialize.Array<PackageInfo> ();
-    }
+	public Serialize.Array<PackageInfo> packages {
+		get; set; default = new Serialize.Array<PackageInfo> ();
+	}
 }

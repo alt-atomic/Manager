@@ -19,10 +19,10 @@
 
 public sealed class ACC.Objects.ApplicationReleaseIssueInfo : Serialize.DataObject {
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string url { get; set; }
+	public string url { get; set; }
 
-    public string value { get; set; }
+	public string value { get; set; }
 }

@@ -20,26 +20,26 @@
 
 namespace Software {
 
-    void polkit_check (BusName sender, string action_id) throws DBusError {
-        Polkit.AuthorizationResult result;
+	void polkit_check (BusName sender, string action_id) throws DBusError {
+		Polkit.AuthorizationResult result;
 
-        try {
-            var authority = Polkit.Authority.get_sync (null);
-            var subject = new Polkit.SystemBusName (sender);
-            result = authority.check_authorization_sync (
-                subject,
-                action_id,
-                null,
-                Polkit.CheckAuthorizationFlags.ALLOW_USER_INTERACTION,
-                null
-            );
+		try {
+			var authority = Polkit.Authority.get_sync (null);
+			var subject = new Polkit.SystemBusName (sender);
+			result = authority.check_authorization_sync (
+				subject,
+				action_id,
+				null,
+				Polkit.CheckAuthorizationFlags.ALLOW_USER_INTERACTION,
+				null
+			);
 
-        } catch (Error e) {
-            throw new DBusError.ACCESS_DENIED ("Failed to check authorization: " + e.message);
-        }
+		} catch (Error e) {
+			throw new DBusError.ACCESS_DENIED ("Failed to check authorization: " + e.message);
+		}
 
-        if (!result.get_is_authorized ()) {
-            throw new DBusError.ACCESS_DENIED ("Not authorized");
-        }
-    }
+		if (!result.get_is_authorized ()) {
+			throw new DBusError.ACCESS_DENIED ("Not authorized");
+		}
+	}
 }

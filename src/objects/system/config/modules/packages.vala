@@ -19,20 +19,20 @@
 
 public sealed class ACC.Objects.ConfigModulePackages : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string[] install { get; set; }
+		public string[] install { get; set; }
 
-        public string[] remove { get; set; }
+		public string[] remove { get; set; }
 
-        public bool update { get; set; }
+		public bool update { get; set; }
 
-        public bool upgrade { get; set; }
+		public bool upgrade { get; set; }
 
-        public bool depends { get; set; }
+		public bool depends { get; set; }
 
-        public Serialize.Dict<string> options { get; set; default = new Serialize.Dict<string> (); }
-    }
+		public Serialize.Dict<string> options { get; set; default = new Serialize.Dict<string> (); }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

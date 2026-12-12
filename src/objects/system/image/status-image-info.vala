@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ImageStatusImageInfo : Serialize.DataObject {
 
-    public ImageStatusImageData image { get; set; }
+	public ImageStatusImageData image { get; set; }
 
-    public bool pinned { get; set; }
+	public bool pinned { get; set; }
 
-    public string store { get; set; }
+	public string store { get; set; }
 }

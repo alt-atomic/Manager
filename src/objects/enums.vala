@@ -18,18 +18,18 @@
  */
 
 namespace ACC {
-    public enum ListParamsOrder {
-        ASC,
-        DESC;
-    }
+	public enum ListParamsOrder {
+		ASC,
+		DESC;
+	}
 
-    public enum EventState {
-        BEFORE,
-        AFTER;
-    }
+	public enum EventState {
+		BEFORE,
+		AFTER;
+	}
 
-    public enum EventType {
-        NOTIFICATION,
-        PROGRESS;
-    }
+	public enum EventType {
+		NOTIFICATION,
+		PROGRESS;
+	}
 }

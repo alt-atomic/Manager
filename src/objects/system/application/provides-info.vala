@@ -19,19 +19,19 @@
 
 public sealed class ACC.Objects.ApplicationProvidesInfo : Serialize.DataObject {
 
-    public string[] binaries { get; set; }
+	public string[] binaries { get; set; }
 
-    public string[] fonts { get; set; }
+	public string[] fonts { get; set; }
 
-    public string[] modalias { get; set; }
+	public string[] modalias { get; set; }
 
-    public string[] mediatypes { get; set; }
+	public string[] mediatypes { get; set; }
 
-    public string[] ids { get; set; }
+	public string[] ids { get; set; }
 
-    public Serialize.Array<ApplicationProvidesDbusInfo> dbus {
-        get; set; default = new Serialize.Array<ApplicationProvidesDbusInfo> ();
-    }
+	public Serialize.Array<ApplicationProvidesDbusInfo> dbus {
+		get; set; default = new Serialize.Array<ApplicationProvidesDbusInfo> ();
+	}
 
-    public string[] libraries { get; set; }
+	public string[] libraries { get; set; }
 }

@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ApplicationCategoriesResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string[] categories { get; set; }
+	public string[] categories { get; set; }
 }

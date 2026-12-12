@@ -19,16 +19,16 @@
 
 public sealed class ACC.Objects.ConfigModuleMerge : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string source { get; set; }
+		public string source { get; set; }
 
-        public string destination { get; set; }
+		public string destination { get; set; }
 
-        public string create_file_perm { get; set; }
+		public string create_file_perm { get; set; }
 
-        public bool prepend { get; set; }
-    }
+		public bool prepend { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

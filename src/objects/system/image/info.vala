@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ImageInfo : Serialize.DataObject {
 
-    public ImageSpecInfo spec { get; set; }
+	public ImageSpecInfo spec { get; set; }
 
-    public ImageStatusInfo status { get; set; }
+	public ImageStatusInfo status { get; set; }
 }

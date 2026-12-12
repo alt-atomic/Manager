@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.Config : Serialize.DataObject {
 
-    public Serialize.Dict<string> env { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> env { get; set; default = new Serialize.Dict<string> (); }
 
-    public string image { get; set; }
+	public string image { get; set; }
 
-    public Serialize.Array<ConfigModule> modules {
-        get; set; default = new Serialize.Array<ConfigModule> ();
-    }
+	public Serialize.Array<ConfigModule> modules {
+		get; set; default = new Serialize.Array<ConfigModule> ();
+	}
 }

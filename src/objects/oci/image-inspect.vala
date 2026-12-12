@@ -19,25 +19,25 @@
 
 public sealed class ACC.Objects.ImageInspect : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string digest { get; set; }
+	public string digest { get; set; }
 
-    public string[] repo_tags { get; set; }
+	public string[] repo_tags { get; set; }
 
-    public string created { get; set; }
+	public string created { get; set; }
 
-    public string docker_version { get; set; }
+	public string docker_version { get; set; }
 
-    public Serialize.Dict<string> labels { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> labels { get; set; default = new Serialize.Dict<string> (); }
 
-    public string architecture { get; set; }
+	public string architecture { get; set; }
 
-    public string os { get; set; }
+	public string os { get; set; }
 
-    public string[] layers { get; set; }
+	public string[] layers { get; set; }
 
-    public Serialize.Array<LayerData> layers_data { get; set; default = new Serialize.Array<LayerData> (); }
+	public Serialize.Array<LayerData> layers_data { get; set; default = new Serialize.Array<LayerData> (); }
 
-    public Serialize.Dict<string> env { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> env { get; set; default = new Serialize.Dict<string> (); }
 }

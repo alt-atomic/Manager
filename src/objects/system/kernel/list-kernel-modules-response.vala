@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.ListKernelModulesResponse : KernelInfo {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public KernelWithModulesInfo kernel { get; set; }
+	public KernelWithModulesInfo kernel { get; set; }
 
-    public Serialize.Array<KernelModuleInfo> modules {
-        get; set; default = new Serialize.Array<KernelModuleInfo> ();
-    }
+	public Serialize.Array<KernelModuleInfo> modules {
+		get; set; default = new Serialize.Array<KernelModuleInfo> ();
+	}
 }

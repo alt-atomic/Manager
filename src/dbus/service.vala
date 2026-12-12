@@ -20,41 +20,41 @@
 
 namespace ACC.Software {
 
-    [DBus (name = "org.altlinux.Software")]
-    public interface Service : Object {
+	[DBus (name = "org.altlinux.Software")]
+	public interface Service : Object {
 
-        public abstract async string inspect_root_image (
-            string name
-        ) throws Error;
-    }
+		public abstract async string inspect_root_image (
+			string name
+		) throws Error;
+	}
 
-    Service software_proxy;
+	Service software_proxy;
 
-    public Service get_sw_set_proxy () throws Error {
-        if (software_proxy == null) {
-            var con = Bus.get_sync (BusType.SYSTEM);
+	public Service get_sw_set_proxy () throws Error {
+		if (software_proxy == null) {
+			var con = Bus.get_sync (BusType.SYSTEM);
 
-            if (con == null) {
-                error ("Failed to connect to bus");
-            }
+			if (con == null) {
+				error ("Failed to connect to bus");
+			}
 
-            software_proxy = con.get_proxy_sync<Service> (
-                "org.altlinux.Software",
-                "/org/altlinux/Software",
-                DBusProxyFlags.NONE
-            );
-        }
+			software_proxy = con.get_proxy_sync<Service> (
+				"org.altlinux.Software",
+				"/org/altlinux/Software",
+				DBusProxyFlags.NONE
+			);
+		}
 
-        return software_proxy;
-    }
+		return software_proxy;
+	}
 
-    public async Objects.ImageInspect? get_system_image_info (string name) {
-        try {
-            return yield Serialize.JsonWorker.simple_from_json_async<Objects.ImageInspect> (
-                yield get_sw_set_proxy ().inspect_root_image (name)
-            );
-        } catch (Error e) {
-            return null;
-        }
-    }
+	public async Objects.ImageInspect? get_system_image_info (string name) {
+		try {
+			return yield Serialize.JsonWorker.simple_from_json_async<Objects.ImageInspect> (
+				yield get_sw_set_proxy ().inspect_root_image (name)
+			);
+		} catch (Error e) {
+			return null;
+		}
+	}
 }

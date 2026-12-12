@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ApplicationListComponentInfo : Serialize.DataObject {
 
-    public int id { get; set; }
+	public int id { get; set; }
 
-    public string pkgname { get; set; }
+	public string pkgname { get; set; }
 
-    public Serialize.Array<ApplicationInfo> components { get; set; default = new Serialize.Array<ApplicationInfo> (); }
+	public Serialize.Array<ApplicationInfo> components { get; set; default = new Serialize.Array<ApplicationInfo> (); }
 }

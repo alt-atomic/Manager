@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.ApplicationPropertyInfo : Serialize.DataObject {
 
-    public string[] controls { get; set; }
+	public string[] controls { get; set; }
 
-    public Serialize.Array<ApplicationDisplayLengthInfo> display_length {
-        get; set; default = new Serialize.Array<ApplicationDisplayLengthInfo> ();
-    }
+	public Serialize.Array<ApplicationDisplayLengthInfo> display_length {
+		get; set; default = new Serialize.Array<ApplicationDisplayLengthInfo> ();
+	}
 
-    public string internet { get; set; }
+	public string internet { get; set; }
 }

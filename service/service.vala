@@ -21,9 +21,9 @@
 [DBus (name = "org.altlinux.Software")]
 public sealed class Software.Service : Object {
 
-    public string inspect_root_image (string name, BusName sender) throws Error {
-        polkit_check (sender, "org.altlinux.Software.InspectRootImage");
+	public string inspect_root_image (string name, BusName sender) throws Error {
+		polkit_check (sender, "org.altlinux.Software.InspectRootImage");
 
-        return real_inspect_root_image (name);
-    }
+		return real_inspect_root_image (name);
+	}
 }

@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ApplicationListResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<ApplicationListComponentInfo> components {
-        get; set; default = new Serialize.Array<ApplicationListComponentInfo> ();
-    }
+	public Serialize.Array<ApplicationListComponentInfo> components {
+		get; set; default = new Serialize.Array<ApplicationListComponentInfo> ();
+	}
 }

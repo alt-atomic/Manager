@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.RepoSetResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string branch { get; set; }
+	public string branch { get; set; }
 
-    public Serialize.Array<RepoInfo> added { get; set; default = new Serialize.Array<RepoInfo> (); }
+	public Serialize.Array<RepoInfo> added { get; set; default = new Serialize.Array<RepoInfo> (); }
 
-    public Serialize.Array<RepoInfo> removed { get; set; default = new Serialize.Array<RepoInfo> (); }
+	public Serialize.Array<RepoInfo> removed { get; set; default = new Serialize.Array<RepoInfo> (); }
 }

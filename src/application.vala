@@ -18,50 +18,50 @@
 
 public sealed class ACC.Application: Adw.Application {
 
-    const ActionEntry[] ACTION_ENTRIES = {
-        { "quit", quit },
-    };
+	const ActionEntry[] ACTION_ENTRIES = {
+		{ "quit", quit },
+	};
 
-    public Application () {
-        Object (
-            application_id: Config.APP_ID_RELEVANT,
-            resource_base_path: "/org/altlinux/Software/"
-        );
-    }
+	public Application () {
+		Object (
+			application_id: Config.APP_ID_RELEVANT,
+			resource_base_path: "/org/altlinux/Software/"
+		);
+	}
 
-    static construct {
-        typeof (ExplorePageContent).ensure ();
-        typeof (LibraryPageContent).ensure ();
-        typeof (SystemPageContent).ensure ();
-        typeof (SearchPageContent).ensure ();
-        typeof (MainPageContent).ensure ();
-    }
+	static construct {
+		typeof (ExplorePageContent).ensure ();
+		typeof (LibraryPageContent).ensure ();
+		typeof (SystemPageContent).ensure ();
+		typeof (SearchPageContent).ensure ();
+		typeof (MainPageContent).ensure ();
+	}
 
-    construct {
-        add_action_entries (ACTION_ENTRIES, this);
-        set_accels_for_action ("app.quit", { "<primary>q" });
+	construct {
+		add_action_entries (ACTION_ENTRIES, this);
+		set_accels_for_action ("app.quit", { "<primary>q" });
 
-        EventHandler.ensure ();
-        DistroboxModule.ensure ();
-        SystemModule.ensure ();
-    }
+		EventHandler.ensure ();
+		DistroboxModule.ensure ();
+		SystemModule.ensure ();
+	}
 
-    public override void startup () {
-        base.startup ();
+	public override void startup () {
+		base.startup ();
 
-        Case.init ();
-    }
+		Case.init ();
+	}
 
-    public override void activate () {
-        base.activate ();
+	public override void activate () {
+		base.activate ();
 
-        if (active_window == null) {
-            var win = new Window (this);
+		if (active_window == null) {
+			var win = new Window (this);
 
-            win.present ();
+			win.present ();
 
-        } else {
-            active_window.present ();
-        }
-    }
+		} else {
+			active_window.present ();
+		}
+	}
 }

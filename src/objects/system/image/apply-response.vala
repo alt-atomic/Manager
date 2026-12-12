@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ImageApplyResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public ImageInfo booted_image { get; set; }
+	public ImageInfo booted_image { get; set; }
 }

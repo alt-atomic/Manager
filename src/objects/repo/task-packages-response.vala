@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.TaskPackagesResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string task_num { get; set; }
+	public string task_num { get; set; }
 
-    public string[] packages { get; set; }
+	public string[] packages { get; set; }
 
-    public int count { get; set; }
+	public int count { get; set; }
 }

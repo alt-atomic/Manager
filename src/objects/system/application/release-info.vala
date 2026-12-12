@@ -19,28 +19,28 @@
 
 public sealed class ACC.Objects.ApplicationReleaseInfo : Serialize.DataObject {
 
-    public string version { get; set; }
+	public string version { get; set; }
 
-    public string date { get; set; }
+	public string date { get; set; }
 
-    public string date_eol { get; set; }
+	public string date_eol { get; set; }
 
-    public int64 timestamp { get; set; }
+	public int64 timestamp { get; set; }
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string urgency { get; set; }
+	public string urgency { get; set; }
 
-    public Serialize.Dict<string> description { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> description { get; set; default = new Serialize.Dict<string> (); }
 
-    public ApplicationReleaseUrlInfo url { get; set; }
+	public ApplicationReleaseUrlInfo url { get; set; }
 
-    public Serialize.Dict<ApplicationReleaseIssueInfo> issues {
-        get; set; default = new Serialize.Dict<ApplicationReleaseIssueInfo> ();
-    }
+	public Serialize.Dict<ApplicationReleaseIssueInfo> issues {
+		get; set; default = new Serialize.Dict<ApplicationReleaseIssueInfo> ();
+	}
 
-    public Serialize.Dict<ApplicationReleaseArtifactInfo> artifacts {
-        get; set; default = new Serialize.Dict<ApplicationReleaseArtifactInfo> ();
-    }
+	public Serialize.Dict<ApplicationReleaseArtifactInfo> artifacts {
+		get; set; default = new Serialize.Dict<ApplicationReleaseArtifactInfo> ();
+	}
 }

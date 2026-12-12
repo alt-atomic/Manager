@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ApplicationUpdateResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public int count { get; set; }
+	public int count { get; set; }
 }

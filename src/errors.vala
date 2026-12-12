@@ -19,70 +19,70 @@
  */
 
 public errordomain ACC.AError {
-    UNKNOWN,
-    INTERNAL,
-    FAILED,
-    DATA,
-    IO,
-    APM;
+	UNKNOWN,
+	INTERNAL,
+	FAILED,
+	DATA,
+	IO,
+	APM;
 
-    public static AError from_error (Error e) {
-        if (e is IOError) {
-            var regex = /^GDBus\.Error:org\.altlinux\.APM\.Error\.[A-Za-z]+:\s+(.*)$/;  // vala-lint=space-before-paren
-            MatchInfo mi;
-            if (regex.match (e.message, 0, out mi)) {
-                return new AError.APM (mi.fetch (1));
-            }
+	public static AError from_error (Error e) {
+		if (e is IOError) {
+			var regex = /^GDBus\.Error:org\.altlinux\.APM\.Error\.[A-Za-z]+:\s+(.*)$/;  // vala-lint=space-before-paren
+			MatchInfo mi;
+			if (regex.match (e.message, 0, out mi)) {
+				return new AError.APM (mi.fetch (1));
+			}
 
-            return new AError.IO ("IO Error: %s", e.message);
-        } else if (e is DBusError) {
-            return from_dbus_error ((DBusError) e);
-        } else if (e is Serialize.Error) {
-            return new AError.DATA ("Data Error: %s", e.message);
-        } else {
-            warning ("Unknown error: %s::%s", e.domain.to_string (), e.message);
-            return new AError.INTERNAL (_("Internal error"));
-        }
-    }
+			return new AError.IO ("IO Error: %s", e.message);
+		} else if (e is DBusError) {
+			return from_dbus_error ((DBusError) e);
+		} else if (e is Serialize.Error) {
+			return new AError.DATA ("Data Error: %s", e.message);
+		} else {
+			warning ("Unknown error: %s::%s", e.domain.to_string (), e.message);
+			return new AError.INTERNAL (_("Internal error"));
+		}
+	}
 
-    static AError from_dbus_error (DBusError e) {
-        string[] parts = e.message.replace ("GDBus.Error:org.freedesktop.DBus.Error.", "").split (":");
-        string name = parts[0];
-        string message = parts[1];
+	static AError from_dbus_error (DBusError e) {
+		string[] parts = e.message.replace ("GDBus.Error:org.freedesktop.DBus.Error.", "").split (":");
+		string name = parts[0];
+		string message = parts[1];
 
-        switch (name) {
-            case "InvalidArgs":
-            case "NoSuchObject":
-            case "UnknownMethod":
-            case "UnknownInterface":
-                error (message);
-            case "Failed":
-                return new AError.FAILED (message);
-            default:
-                return new AError.UNKNOWN (message);
-        }
-    }
+		switch (name) {
+			case "InvalidArgs":
+			case "NoSuchObject":
+			case "UnknownMethod":
+			case "UnknownInterface":
+				error (message);
+			case "Failed":
+				return new AError.FAILED (message);
+			default:
+				return new AError.UNKNOWN (message);
+		}
+	}
 }
 
 namespace ACC {
 
-    Adw.StatusPage build_error_page (string title, Error? e) {
-        return new Adw.StatusPage () {
-            title = title,
-            description = e?.message
-        };
-    }
+	Adw.StatusPage build_error_page (string title, Error? e) {
+		return new Adw.StatusPage () {
+			title = title,
+			description = e?.message
+		};
+	}
 
-    void show_error_on_stack (string title, Error? e, Gtk.Stack stack) {
-        const string EPN = "_error-page";
+	void show_error_on_stack (string title, Error? e, Gtk.Stack stack) {
+		const string EPN = "_error-page";
 
-        var sp = build_error_page (title, e);
+		var sp = build_error_page (title, e);
 
-        var error_page = stack.get_child_by_name (EPN);
-        if (error_page != null) {
-            stack.remove (error_page);
-        }
-        stack.add_named (sp, EPN);
-        stack.visible_child_name = EPN;
-    }
+		var error_page = stack.get_child_by_name (EPN);
+		if (error_page != null) {
+			stack.remove (error_page);
+		}
+		stack.add_named (sp, EPN);
+		stack.visible_child_name = EPN;
+	}
 }

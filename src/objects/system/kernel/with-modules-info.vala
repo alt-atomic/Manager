@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.KernelWithModulesInfo : KernelInfo {
 
-    public Serialize.Array<KernelModuleInfo> installed_modules {
-        get; set; default = new Serialize.Array<KernelModuleInfo> ();
-    }
+	public Serialize.Array<KernelModuleInfo> installed_modules {
+		get; set; default = new Serialize.Array<KernelModuleInfo> ();
+	}
 }

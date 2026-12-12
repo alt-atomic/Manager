@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.CheckEssentialPackageInfo : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string reason { get; set; }
+	public string reason { get; set; }
 }

@@ -19,10 +19,10 @@
 
 public sealed class ACC.Objects.ConfigModuleNetwork : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string hostname { get; set; }
-    }
+		public string hostname { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

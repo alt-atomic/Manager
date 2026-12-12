@@ -19,14 +19,14 @@
 
 public sealed class ACC.Objects.ConfigModuleLink : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string target { get; set; }
+		public string target { get; set; }
 
-        public string to { get; set; }
+		public string to { get; set; }
 
-        public bool replace { get; set; }
-    }
+		public bool replace { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

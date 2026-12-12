@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ImageSpecImageInfo : Serialize.DataObject {
 
-    public string image { get; set; }
+	public string image { get; set; }
 
-    public string transport { get; set; }
+	public string transport { get; set; }
 }

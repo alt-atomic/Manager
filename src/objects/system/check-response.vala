@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.CheckResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public OperationInfo info { get; set; }
+	public OperationInfo info { get; set; }
 }

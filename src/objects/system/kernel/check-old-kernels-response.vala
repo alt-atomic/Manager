@@ -19,15 +19,15 @@
 
 public sealed class ACC.Objects.CleanOldKernelsResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Serialize.Array<KernelInfo> remove_kernels {
-        get; set; default = new Serialize.Array<KernelInfo> ();
-    }
+	public Serialize.Array<KernelInfo> remove_kernels {
+		get; set; default = new Serialize.Array<KernelInfo> ();
+	}
 
-    public Serialize.Array<KernelWReasonsInfo> kept_kernels {
-        get; set; default = new Serialize.Array<KernelWReasonsInfo> ();
-    }
+	public Serialize.Array<KernelWReasonsInfo> kept_kernels {
+		get; set; default = new Serialize.Array<KernelWReasonsInfo> ();
+	}
 
-    public OperationInfo preview { get; set; }
+	public OperationInfo preview { get; set; }
 }

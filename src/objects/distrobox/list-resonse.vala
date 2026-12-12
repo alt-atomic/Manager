@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.Distrobox.ListResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public Array<Distrobox.Package> packages { get; set; default = new Array<Distrobox.Package> (); }
+	public Array<Distrobox.Package> packages { get; set; default = new Array<Distrobox.Package> (); }
 
-    public int total_count { get; set; }
+	public int total_count { get; set; }
 }

@@ -19,16 +19,16 @@
 
 public sealed class ACC.Objects.ConfigModuleSystemd : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string[] targets { get; set; }
+		public string[] targets { get; set; }
 
-        public bool enabled { get; set; }
+		public bool enabled { get; set; }
 
-        public bool global { get; set; }
+		public bool global { get; set; }
 
-        public bool masked { get; set; }
-    }
+		public bool masked { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

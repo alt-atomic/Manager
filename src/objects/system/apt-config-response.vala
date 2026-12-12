@@ -19,5 +19,5 @@
 
 public sealed class ACC.Objects.AptConfigResponse : Serialize.DataObject {
 
-    public Serialize.Dict<string> options { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> options { get; set; default = new Serialize.Dict<string> (); }
 }

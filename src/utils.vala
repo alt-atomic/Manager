@@ -21,48 +21,48 @@
 using ACC.Objects;
 
 namespace ACC {
-    internal const int DBUS_TIMEOUT = 600000;
+	internal const int DBUS_TIMEOUT = 600000;
 
-    internal bool is_atomic () {
-        //  TODO
-        return true;
-    }
+	internal bool is_atomic () {
+		//  TODO
+		return true;
+	}
 
-    internal bool has_distrobox () {
-        //  TODO
-        return File.new_for_path ("/usr/bin/distrobox").query_exists ();
-    }
+	internal bool has_distrobox () {
+		//  TODO
+		return File.new_for_path ("/usr/bin/distrobox").query_exists ();
+	}
 
-    internal async ImageInspect? inspect_remote_image (
-        string name,
-        GLib.Cancellable? cancellable = null
-    ) throws GLib.Error {
-        var sp = new Subprocess.newv (
-            {
-                "skopeo",
-                "inspect",
-                @"docker://$name"
-            },
-            SubprocessFlags.STDOUT_PIPE
-        );
+	internal async ImageInspect? inspect_remote_image (
+		string name,
+		GLib.Cancellable? cancellable = null
+	) throws GLib.Error {
+		var sp = new Subprocess.newv (
+			{
+				"skopeo",
+				"inspect",
+				@"docker://$name"
+			},
+			SubprocessFlags.STDOUT_PIPE
+		);
 
-        string? res;
-        yield sp.communicate_utf8_async (null, cancellable, out res, null);
+		string? res;
+		yield sp.communicate_utf8_async (null, cancellable, out res, null);
 
-        if (res == null) {
-            return null;
-        }
+		if (res == null) {
+			return null;
+		}
 
-        return yield Serialize.JsonWorker.simple_from_json_async<ImageInspect> (res);
-    }
+		return yield Serialize.JsonWorker.simple_from_json_async<ImageInspect> (res);
+	}
 
-    void show_toast_message (string message) {
-        var gapp = GLib.Application.get_default ();
-        if (gapp != null) {
-            var app = (ACC.Application) gapp;
-            if (app.active_window != null) {
-                ((ACC.Window) app.active_window).show_message (message); 
-            }
-        }
-    }
+	void show_toast_message (string message) {
+		var gapp = GLib.Application.get_default ();
+		if (gapp != null) {
+			var app = (ACC.Application) gapp;
+			if (app.active_window != null) {
+				((ACC.Window) app.active_window).show_message (message);
+			}
+		}
+	}
 }

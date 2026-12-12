@@ -19,31 +19,31 @@
 
 public sealed class ACC.Objects.OperationInfo : Serialize.DataObject {
 
-    public string[] extra_installed { get; set; }
+	public string[] extra_installed { get; set; }
 
-    public string[] upgraded_pacakges { get; set; }
+	public string[] upgraded_pacakges { get; set; }
 
-    public string[] new_installed_packages { get; set; }
+	public string[] new_installed_packages { get; set; }
 
-    public string[] removed_packages { get; set; }
+	public string[] removed_packages { get; set; }
 
-    public string[] kept_back_pacakges { get; set; }
+	public string[] kept_back_pacakges { get; set; }
 
-    public int upgraded_count { get; set; }
+	public int upgraded_count { get; set; }
 
-    public int new_installed_count { get; set; }
+	public int new_installed_count { get; set; }
 
-    public int removed_count { get; set; }
+	public int removed_count { get; set; }
 
-    public int kept_back_count { get; set; }
+	public int kept_back_count { get; set; }
 
-    public int not_upgraded_count { get; set; }
+	public int not_upgraded_count { get; set; }
 
-    public int64 download_size { get; set; }
+	public int64 download_size { get; set; }
 
-    public int64 install_size { get; set; }
+	public int64 install_size { get; set; }
 
-    public Serialize.Array<CheckEssentialPackageInfo> essential_packages {
-        get; set; default = new Serialize.Array<CheckEssentialPackageInfo> ();
-    }
+	public Serialize.Array<CheckEssentialPackageInfo> essential_packages {
+		get; set; default = new Serialize.Array<CheckEssentialPackageInfo> ();
+	}
 }

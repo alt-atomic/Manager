@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.KernelWReasonsInfo : Serialize.DataObject {
 
-    public KernelInfo kernel { get; set; }
+	public KernelInfo kernel { get; set; }
 
-    public string[] reasons { get; set; }
+	public string[] reasons { get; set; }
 }

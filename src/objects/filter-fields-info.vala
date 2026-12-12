@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.FilterFieldsInfo : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string default_op { get; set; }
+	public string default_op { get; set; }
 
-    public string[] allowed_op { get; set; }
+	public string[] allowed_op { get; set; }
 
-    public bool sortable { get; set; }
+	public bool sortable { get; set; }
 }

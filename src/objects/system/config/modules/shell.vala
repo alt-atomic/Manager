@@ -19,12 +19,12 @@
 
 public sealed class ACC.Objects.ConfigModuleShell : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string command { get; set; }
+		public string command { get; set; }
 
-        public bool quiet { get; set; }
-    }
+		public bool quiet { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

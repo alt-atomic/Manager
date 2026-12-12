@@ -19,18 +19,18 @@
  */
 
 namespace Software {
-    string real_inspect_root_image (string name) throws Error {
-        var sp = new Subprocess.newv (
-            {
-                "skopeo",
-                "inspect",
-                @"containers-storage:$name",
-            },
-            SubprocessFlags.STDOUT_PIPE
-        );
-        string res;
-        sp.communicate_utf8 (null, null, out res, null);
+	string real_inspect_root_image (string name) throws Error {
+		var sp = new Subprocess.newv (
+			{
+				"skopeo",
+				"inspect",
+				@"containers-storage:$name",
+			},
+			SubprocessFlags.STDOUT_PIPE
+		);
+		string res;
+		sp.communicate_utf8 (null, null, out res, null);
 
-        return res;
-    }
+		return res;
+	}
 }

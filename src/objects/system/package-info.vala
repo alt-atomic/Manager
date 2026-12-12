@@ -19,43 +19,43 @@
 
 public sealed class ACC.Objects.PackageInfo : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public string architecture { get; set; }
+	public string architecture { get; set; }
 
-    public string section { get; set; }
+	public string section { get; set; }
 
-    public int64 installed_size { get; set; }
+	public int64 installed_size { get; set; }
 
-    public string maintainer { get; set; }
+	public string maintainer { get; set; }
 
-    public string version { get; set; }
+	public string version { get; set; }
 
-    public string version_raw { get; set; }
+	public string version_raw { get; set; }
 
-    public string version_installed { get; set; }
+	public string version_installed { get; set; }
 
-    public string[] depends { get; set; }
+	public string[] depends { get; set; }
 
-    public string[] aliases { get; set; }
+	public string[] aliases { get; set; }
 
-    public string[] provides { get; set; }
+	public string[] provides { get; set; }
 
-    public int64 size { get; set; }
+	public int64 size { get; set; }
 
-    public string filename { get; set; }
+	public string filename { get; set; }
 
-    public string summary { get; set; }
+	public string summary { get; set; }
 
-    public string description { get; set; }
+	public string description { get; set; }
 
-    public ApplicationInfo appstream { get; set; }
+	public ApplicationInfo appstream { get; set; }
 
-    public string last_changelog { get; set; }
+	public string last_changelog { get; set; }
 
-    public bool installed { get; set; }
+	public bool installed { get; set; }
 
-    public int type_package { get; set; }
+	public int type_package { get; set; }
 
-    public string[] files { get; set; }
+	public string[] files { get; set; }
 }

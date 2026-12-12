@@ -19,84 +19,84 @@
 
 public sealed class ACC.Objects.ApplicationInfo : Serialize.DataObject {
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string id { get; set; }
+	public string id { get; set; }
 
-    public string metadata_license { get; set; }
+	public string metadata_license { get; set; }
 
-    public string project_license { get; set; }
+	public string project_license { get; set; }
 
-    public Serialize.Dict<string> name { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> name { get; set; default = new Serialize.Dict<string> (); }
 
-    public Serialize.Dict<string> summary { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> summary { get; set; default = new Serialize.Dict<string> (); }
 
-    public Serialize.Dict<string> description { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> description { get; set; default = new Serialize.Dict<string> (); }
 
-    public Serialize.Dict<string> developer_name { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> developer_name { get; set; default = new Serialize.Dict<string> (); }
 
-    public ApplicationDeveloperInfo developer { get; set; }
+	public ApplicationDeveloperInfo developer { get; set; }
 
-    public string project_group { get; set; }
+	public string project_group { get; set; }
 
-    public string[] keywords { get; set; }
+	public string[] keywords { get; set; }
 
-    public string[] categories { get; set; }
+	public string[] categories { get; set; }
 
-    public Serialize.Dict<string> urls { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> urls { get; set; default = new Serialize.Dict<string> (); }
 
-    public Serialize.Array<ApplicationScreenshotInfo> screenshots {
-        get; set; default = new Serialize.Array<ApplicationScreenshotInfo> ();
-    }
+	public Serialize.Array<ApplicationScreenshotInfo> screenshots {
+		get; set; default = new Serialize.Array<ApplicationScreenshotInfo> ();
+	}
 
-    public Serialize.Array<ApplicationReleaseInfo> releases {
-        get; set; default = new Serialize.Array<ApplicationReleaseInfo> ();
-    }
+	public Serialize.Array<ApplicationReleaseInfo> releases {
+		get; set; default = new Serialize.Array<ApplicationReleaseInfo> ();
+	}
 
-    public Serialize.Array<ApplicationIconInfo> icons {
-        get; set; default = new Serialize.Array<ApplicationIconInfo> ();
-    }
+	public Serialize.Array<ApplicationIconInfo> icons {
+		get; set; default = new Serialize.Array<ApplicationIconInfo> ();
+	}
 
-    public Serialize.Dict<string> launchable { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> launchable { get; set; default = new Serialize.Dict<string> (); }
 
-    public ApplicationContentRatingInfo content_rating { get; set; }
+	public ApplicationContentRatingInfo content_rating { get; set; }
 
-    public ApplicationProvidesInfo provides { get; set; }
+	public ApplicationProvidesInfo provides { get; set; }
 
-    public string[] extends { get; set; }
+	public string[] extends { get; set; }
 
-    public Serialize.Array<ApplicationBrandingInfo> branding {
-        get; set; default = new Serialize.Array<ApplicationBrandingInfo> ();
-    }
+	public Serialize.Array<ApplicationBrandingInfo> branding {
+		get; set; default = new Serialize.Array<ApplicationBrandingInfo> ();
+	}
 
-    public Serialize.Array<ApplicationTranslationInfo> translations {
-        get; set; default = new Serialize.Array<ApplicationTranslationInfo> ();
-    }
+	public Serialize.Array<ApplicationTranslationInfo> translations {
+		get; set; default = new Serialize.Array<ApplicationTranslationInfo> ();
+	}
 
-    public Serialize.Array<ApplicationLanguageInfo> languages {
-        get; set; default = new Serialize.Array<ApplicationLanguageInfo> ();
-    }
+	public Serialize.Array<ApplicationLanguageInfo> languages {
+		get; set; default = new Serialize.Array<ApplicationLanguageInfo> ();
+	}
 
-    public Serialize.Dict<string> custom { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> custom { get; set; default = new Serialize.Dict<string> (); }
 
-    public string[] kudos { get; set; }
+	public string[] kudos { get; set; }
 
-    public string[] mimetypes { get; set; }
+	public string[] mimetypes { get; set; }
 
-    public ApplicationPropertyInfo @requires { get; set; }
+	public ApplicationPropertyInfo @requires { get; set; }
 
-    public ApplicationPropertyInfo recommends { get; set; }
+	public ApplicationPropertyInfo recommends { get; set; }
 
-    public ApplicationPropertyInfo supports { get; set; }
+	public ApplicationPropertyInfo supports { get; set; }
 
-    public string[] suggests { get; set; }
+	public string[] suggests { get; set; }
 
-    public string[] replaces { get; set; }
+	public string[] replaces { get; set; }
 
-    public string[] compulsory_for_desktop { get; set; }
+	public string[] compulsory_for_desktop { get; set; }
 
-    public string update_contact { get; set; }
+	public string update_contact { get; set; }
 
-    public string pkgname { get; set; }
+	public string pkgname { get; set; }
 }

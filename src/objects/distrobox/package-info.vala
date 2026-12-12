@@ -19,11 +19,11 @@
 
 public sealed class ACC.Objects.Distrobox.PackageInfo : Serialize.DataObject {
 
-    public Distrobox.Package package { get; set; }
+	public Distrobox.Package package { get; set; }
 
-    public string[] desktop_paths { get; set; }
+	public string[] desktop_paths { get; set; }
 
-    public string[] console_paths { get; set; }
+	public string[] console_paths { get; set; }
 
-    public bool is_console { get; set; }
+	public bool is_console { get; set; }
 }

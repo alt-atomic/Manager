@@ -19,14 +19,14 @@
 
 public sealed class ACC.Objects.ConfigModuleCopy : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string source { get; set; }
+		public string source { get; set; }
 
-        public string destination { get; set; }
+		public string destination { get; set; }
 
-        public bool replace { get; set; }
-    }
+		public bool replace { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

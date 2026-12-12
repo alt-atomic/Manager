@@ -19,28 +19,28 @@
 
 public sealed class ACC.Objects.ConfigModuleKernel : ConfigModule {
 
-    public sealed class KernelInfo : Serialize.DataObject {
+	public sealed class KernelInfo : Serialize.DataObject {
 
-        public string flavour { get; set; }
+		public string flavour { get; set; }
 
-        public string[] modules { get; set; }
+		public string[] modules { get; set; }
 
-        public bool include_headers { get; set; }
-    }
+		public bool include_headers { get; set; }
+	}
 
-    public sealed class Initrd : Serialize.DataObject {
+	public sealed class Initrd : Serialize.DataObject {
 
-        public string method { get; set; }
+		public string method { get; set; }
 
-        public string plymouth_theme { get; set; }
-    }
+		public string plymouth_theme { get; set; }
+	}
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public KernelInfo kernel_info { get; set; }
+		public KernelInfo kernel_info { get; set; }
 
-        public Initrd initrd { get; set; }
-    }
+		public Initrd initrd { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

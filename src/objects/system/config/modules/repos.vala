@@ -19,24 +19,24 @@
 
 public sealed class ACC.Objects.ConfigModuleRepos : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public bool clean { get; set; }
+		public bool clean { get; set; }
 
-        public string[] custom { get; set; }
+		public string[] custom { get; set; }
 
-        public string branch { get; set; }
+		public string branch { get; set; }
 
-        public string date { get; set; }
+		public string date { get; set; }
 
-        public string[] tasks { get; set; }
+		public string[] tasks { get; set; }
 
-        public string name { get; set; }
+		public string name { get; set; }
 
-        public bool no_update { get; set; }
+		public bool no_update { get; set; }
 
-        public bool clean_temporary { get; set; }
-    }
+		public bool clean_temporary { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

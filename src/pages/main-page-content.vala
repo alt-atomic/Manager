@@ -21,9 +21,9 @@
 [GtkTemplate (ui = "/org/altlinux/Software/ui/main-page-content.ui")]
 public sealed class ACC.MainPageContent: Adw.BreakpointBin {
 
-    [GtkChild]
-    unowned Adw.ViewStack stack;
+	[GtkChild]
+	unowned Adw.ViewStack stack;
 
-    construct {
-    }
+	construct {
+	}
 }

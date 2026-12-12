@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.InstallUpdateKernelResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public KernelInfo kernel { get; set; }
+	public KernelInfo kernel { get; set; }
 
-    public OperationInfo preview { get; set; }
+	public OperationInfo preview { get; set; }
 }

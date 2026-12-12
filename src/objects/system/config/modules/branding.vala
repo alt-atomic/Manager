@@ -19,16 +19,16 @@
 
 public sealed class ACC.Objects.ConfigModuleBranding : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string name { get; set; }
+		public string name { get; set; }
 
-        public string[] subpackages { get; set; }
+		public string[] subpackages { get; set; }
 
-        public Serialize.Dict<string> release_overrides { get; set; default = new Serialize.Dict<string> (); }
+		public Serialize.Dict<string> release_overrides { get; set; default = new Serialize.Dict<string> (); }
 
-        public string build_type { get; set; }
-    }
+		public string build_type { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

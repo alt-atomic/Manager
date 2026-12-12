@@ -21,14 +21,14 @@
 [GtkTemplate (ui = "/org/altlinux/Software/ui/preferences-dialog.ui")]
 public sealed class ACC.PreferencesDialog : Adw.PreferencesDialog {
 
-    [GtkChild]
-    unowned Adw.SwitchRow application_mode_switch;
+	[GtkChild]
+	unowned Adw.SwitchRow application_mode_switch;
 
-    Settings settings;
+	Settings settings;
 
-    construct {
-        settings = new Settings (Config.APP_ID);
+	construct {
+		settings = new Settings (Config.APP_ID);
 
-        settings.bind ("application-mode", application_mode_switch, "active", DEFAULT);
-    }
+		settings.bind ("application-mode", application_mode_switch, "active", DEFAULT);
+	}
 }

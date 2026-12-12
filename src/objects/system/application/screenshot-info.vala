@@ -19,12 +19,12 @@
 
 public sealed class ACC.Objects.ApplicationScreenshotInfo : Serialize.DataObject {
 
-    [Description (nick = "type")]
-    public string type_ { get; set; }
+	[Description (nick = "type")]
+	public string type_ { get; set; }
 
-    public string environment { get; set; }
+	public string environment { get; set; }
 
-    public Serialize.Dict<string> caption { get; set; default = new Serialize.Dict<string> (); }
+	public Serialize.Dict<string> caption { get; set; default = new Serialize.Dict<string> (); }
 
-    public string url { get; set; }
+	public string url { get; set; }
 }

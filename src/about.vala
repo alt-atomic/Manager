@@ -17,21 +17,21 @@
  */
 
 namespace ACC {
-    public Adw.AboutDialog build_about () {
-        return new Adw.AboutDialog.from_appdata (
-            "/org/altlinux/Software/%s.metainfo.xml".printf (Config.APP_ID_RELEVANT),
-            Config.VERSION
-        ) {
-            application_icon = Config.APP_ID_RELEVANT,
-            artists = {
+	public Adw.AboutDialog build_about () {
+		return new Adw.AboutDialog.from_appdata (
+			"/org/altlinux/Software/%s.metainfo.xml".printf (Config.APP_ID_RELEVANT),
+			Config.VERSION
+		) {
+			application_icon = Config.APP_ID_RELEVANT,
+			artists = {
 
-            },
-            developers = {
-                "Vladimir Vaskob <rirusha@altlinux.org>"
-            },
-            // Translators: NAME <EMAIL.COM> /n NAME <EMAIL.COM>
-            translator_credits = _("translator-credits"),
-            copyright = "© 2025 ALT Linux Team"
-        };
-    }
+			},
+			developers = {
+				"Vladimir Vaskob <rirusha@altlinux.org>"
+			},
+			// Translators: NAME <EMAIL.COM> /n NAME <EMAIL.COM>
+			translator_credits = _("translator-credits"),
+			copyright = "© 2025 ALT Linux Team"
+		};
+	}
 }

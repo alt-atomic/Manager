@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.ApplicationDisplayLengthInfo : Serialize.DataObject {
 
-    public string compare { get; set; }
+	public string compare { get; set; }
 
-    public string side { get; set; }
+	public string side { get; set; }
 
-    public string value { get; set; }
+	public string value { get; set; }
 }

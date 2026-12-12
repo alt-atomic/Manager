@@ -19,9 +19,9 @@
 
 public sealed class ACC.Objects.KernelModuleInfo : Serialize.DataObject {
 
-    public string name { get; set; }
+	public string name { get; set; }
 
-    public bool is_installed { get; set; }
+	public bool is_installed { get; set; }
 
-    public string package_name { get; set; }
+	public string package_name { get; set; }
 }

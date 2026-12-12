@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.BranchesResponse : Serialize.DataObject {
 
-    public string message { get; set; }
+	public string message { get; set; }
 
-    public string[] branches { get; set; }
+	public string[] branches { get; set; }
 }

@@ -19,7 +19,7 @@
 
 public sealed class ACC.Objects.ImageStatusInfo : Serialize.DataObject {
 
-    public ImageStatusImageInfo staged { get; set; }
+	public ImageStatusImageInfo staged { get; set; }
 
-    public ImageStatusImageInfo booted { get; set; }
+	public ImageStatusImageInfo booted { get; set; }
 }

@@ -19,10 +19,10 @@
 
 public sealed class ACC.Objects.ConfigModuleInclude : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string[] targets { get; set; }
-    }
+		public string[] targets { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }

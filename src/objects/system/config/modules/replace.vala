@@ -19,14 +19,14 @@
 
 public sealed class ACC.Objects.ConfigModuleReplace : ConfigModule {
 
-    public sealed class Body : Serialize.DataObject {
+	public sealed class Body : Serialize.DataObject {
 
-        public string target { get; set; }
+		public string target { get; set; }
 
-        public string pattern { get; set; }
+		public string pattern { get; set; }
 
-        public string repl { get; set; }
-    }
+		public string repl { get; set; }
+	}
 
-    public Body body { get; set; }
+	public Body body { get; set; }
 }
